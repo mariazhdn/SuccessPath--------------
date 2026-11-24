@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Шлях успіху - історії, помилки, навички та інструменти, які допомагають рухатися вперед.">
-  <title>Шлях успіху</title>
+  <meta name="description" content="Історії успіху та помилок видатних людей: дизайн, технології, бізнес, спорт та соціальні проєкти.">
+  <title>Історії — Шлях успіху</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_upward" />
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/main.js" defer></script>
@@ -16,7 +15,7 @@
   <header class="site-header">
     <a class="brand" href="../index.html">ШляхУспіху</a>
     <nav aria-label="Головна навігація">
-      <a href="./stories.html">Історії</a>
+      <a href="./stories.html" class="active-nav">Історії</a>
       <a href="./mistakes.html">Невдачі & Уроки</a>
       <a href="./skills.html">Навички</a>
 
@@ -26,19 +25,367 @@
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
     </nav>
-</header>
+  </header>
 
   <main>
-    <section class="hero">
-      <nav class="category-subnav" aria-label="Категорії історій">
-        <a href="../categories/stories.html#design">Дизайн</a>
-        <a href="../categories/stories.html#tech">Технології</a>
-        <a href="../categories/stories.html#business">Бізнес</a>
-      </nav>
+    <!-- Маленький хедер вибору категорії -->
+<div class="stories-cat-header" role="navigation" aria-label="Вибір категорії історій">
+      <div class="stories-cat-inner">
+        <div class="stories-cat-pills" id="storiesCategoryBar">
+          <button type="button" class="cat-pill active" data-cat="all">Усі (15)</button>
+          <button type="button" class="cat-pill" data-cat="design" id="design">Дизайн та креатив</button>
+          <button type="button" class="cat-pill" data-cat="tech" id="tech">Технології та наука</button>
+          <button type="button" class="cat-pill" data-cat="business" id="business">Бізнес та лідерство</button>
+          <button type="button" class="cat-pill" data-cat="impact" id="impact">Спорт та вплив</button>
+        </div>
+      </div>
+    </div>
 
-    <section class="intro">
-      <h1>Твій путівник до успіху: <span>історії, помилки та навички</span></h1>
-      <a href="./categories/stories.html" class="button">Читати історії</a>
+    <section class="stories-feed" id="storiesFeed">
+      <!-- 1 (парний індекс 0): справа фото, зліва текст -->
+      <article class="story-row" data-categories="design business">
+        <div class="story-text-col">
+          <span class="story-meta">Креатив, дизайн та підприємництво · Австралія</span>
+          <h2>Мелані Перкінс (Canva)</h2>
+          <p class="story-body">Перш ніж створити платформу Canva, Мелані отримала понад 100 відмов від венчурних інвесторів у Кремнієвій долині. Її стартап вважали занадто простим і неперспективним. Вона не зупинилася: повністю переробила стратегію пітчингу, навчилася чіткіше доносити цінність продукту до інвесторів і згодом побудувала глобальну компанію з мільярдними капіталізаціями.</p>
+          <ul class="story-skills">
+            <li><strong>Навичка пітчингу:</strong> Уміння чітко й переконливо презентувати ідею інвесторам.</li>
+            <li><strong>Емоційна стійкість (Resilience):</strong> Здатність сприймати відмови як інструмент для вдосконалення.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Коли кажуть "ні", це означає лише одне: змінити спосіб розповіді.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/perkins.jpg" alt="Мелані Перкінс" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 (непарний індекс 1): зліва фото, справа текст -->
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Технології, інженерія та наука · Південна Африка / США</span>
+          <h2>Ілон Маск (SpaceX, Tesla)</h2>
+          <p class="story-body">У 2008 році компанії Tesla та SpaceX перебували за крок від банкрутства через три невдалі запуски ракет поспіль і нестачу фінансування. Маск ризикував останніми особистими статками. Завдяки жорсткій оптимізації процесів, понаднормовій роботі та інженерному переосмисленню виробництва він зміг здійснити перший успішний запуск ракети та врятувати бізнес.</p>
+          <ul class="story-skills">
+            <li><strong>Антикризовий менеджмент:</strong> Концентрація всіх ресурсів на вирішенні критичних викликів.</li>
+            <li><strong>Тайм-менеджмент:</strong> Успішне управління кількома масштабними проєктами під тиском дедлайнів.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Якщо речі не зазнають невдач, ви недостатньо інноваційні.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/musk.jpg" alt="Ілон Маск" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 (парний індекс 2): справа фото, зліва текст -->
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Спорт · США</span>
+          <h2>Симона Байлз</h2>
+          <p class="story-body">Багаторазова олімпійська чемпіонка зіткнулася з психологічною кризою на Олімпіаді в Токіо через втрату просторової орієнтації у повітрі (twisties) та сильний суспільний тиск. Вона відкрито заявила про вигорання, добровільно знялася зі змагань задля безпеки, пройшла реабілітацію і тріумфально повернулася у великий спорт.</p>
+          <ul class="story-skills">
+            <li><strong>Емоційний інтелект:</strong> Уміння вчасно розпізнавати внутрішні межі та ознаки вигорання.</li>
+            <li><strong>Саморегуляція:</strong> Здатність ставити ментальне здоров'я вище за очікування суспільства.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Іноді відступити — це єдиний спосіб врятувати себе.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/biles.jpg" alt="Симона Байлз" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 (непарний індекс 3): зліва фото, справа текст -->
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Програмування та блокчейн · Канада</span>
+          <h2>Віталік Бутерін</h2>
+          <p class="story-body">Створивши децентралізовану платформу Ethereum у віці 19 років, програміст зіткнувся зі скепсисом традиційних фінансистів, складними технічними викликами та загрозами безпеці коду. Завдяки відкритій комунікації ізраїльсько-канадський розробник об'єднав світову спільноту програмістів для постійного вдосконалення платформи.</p>
+          <ul class="story-skills">
+            <li><strong>Програмування та архітектура систем:</strong> Створення складних технічних платформ з нуля.</li>
+            <li><strong>Робота у спільноті:</strong> Уміння об'єднувати глобальні команди розробників навколо відкритого ІТ-проєкту.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Визнавайте вразливості та дозвольте спільноті зробити код сильнішим.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/buterin.jpg" alt="Віталік Бутерін" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 (парний індекс 4): справа фото, зліва текст -->
+      <article class="story-row" data-categories="tech impact">
+        <div class="story-text-col">
+          <span class="story-meta">Наука, екологія та технології · Нідерланди</span>
+          <h2>Боян Слат</h2>
+          <p class="story-body">Заснував проєкт The Ocean Cleanup у 18 років. Наукова спільнота спершу називала його ідею пасивного очищення океану від пластику нереалістичною, а перші прототипи у відкритому океані ламалися через шторми. Слат сприйняв це як інженерний урок, залучив морських експертів і переробив конструкцію.</p>
+          <ul class="story-skills">
+            <li><strong>Критичне мислення:</strong> Аналіз конструктивних помилок і доопрацювання продуктів.</li>
+            <li><strong>Лідерство:</strong> Здатність залучати досвідчених фахівців до реалізації масштабних наукових ідей.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Невдалий тест цінніший за тисячу симуляцій.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/slat.jpg" alt="Боян Слат" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 (непарний індекс 5): зліва фото, справа текст -->
+      <article class="story-row" data-categories="business">
+        <div class="story-text-col">
+          <span class="story-meta">Підприємництво та туризм (Airbnb) · США</span>
+          <h2>Браян Ческі</h2>
+          <p class="story-body">На початку нульових засновники Airbnb накопичили величезні борги і виживали завдяки продажу коробок із пластівцями. Під час пандемії компанія втратила 80% бізнесу за кілька тижнів. Ческі проявив лідерство: відкрито поговорив із командою про скорочення, оптимізував витрати та переорієнтував сервіс на внутрішній туризм.</p>
+          <ul class="story-skills">
+            <li><strong>Антикризове управління:</strong> Ухвалення важких рішень в умовах загрози закриття бізнесу.</li>
+            <li><strong>Адаптивність:</strong> Миттєва перебудова стратегії компанії під зовнішні шоки ринку.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Будь чесним і сфокусуйся на головному.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/chesky.jpg" alt="Браян Ческі" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 (парний індекс 6): справа фото, зліва текст -->
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Спорт · Японія / США</span>
+          <h2>Наомі Осака</h2>
+          <p class="story-body">Зірка тенісу боролася з тривалою депресією та сильним тиском медіа. Вона наважилася публічно заявити про ментальні проблеми та відмовилася від пресконференцій попри ризик санкцій. Це рішення змінило підхід спортивних організацій до захисту психологічного здоров'я атлетів.</p>
+          <ul class="story-skills">
+            <li><strong>Емоційний інтелект:</strong> Захист власних психологічних кордонів.</li>
+            <li><strong>Сміливість:</strong> Уміння відстоювати свої права перед великими інституціями.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Подбай про себе і не бійся наслідків.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/osaka.jpg" alt="Наомі Осака" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 8 (непарний індекс 7): зліва фото, справа текст -->
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Технології та інновації (Oculus VR, Anduril) · США</span>
+          <h2>Палмер Лаки</h2>
+          <p class="story-body">Зібрав перший сучасний VR-шолом у гаражі в 16 років. Проєкт пройшов через загрозу банкрутства до залучення інвестицій, а згодом Лаки зіткнувся з корпоративними та медійними скандалами. Попри це, він сконцентрувався на нових оборонних технологічних розробках і заснував успішний стартап.</p>
+          <ul class="story-skills">
+            <li><strong>Інженерна стійкість:</strong> Шлях від «гаражного» прототипу до масштабності.</li>
+            <li><strong>Стратегічне перезавантаження:</strong> Здатність створювати нові проєкти після криз.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Спрямуй злість у створення нових технологій.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/luckey.jpg" alt="Палмер Лаки" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 9 (парний індекс 8): справа фото, зліва текст -->
+      <article class="story-row" data-categories="design business">
+        <div class="story-text-col">
+          <span class="story-meta">Креатив та підприємництво (Fenty Beauty) · Барбадос</span>
+          <h2>Ріанна</h2>
+          <p class="story-body">Виходячи на ринок косметики, співачка зіткнулася з тим, що більшість брендів ігнорували потреби людей із темними відтінками шкіри. Вона створила бренд Fenty Beauty з унікальною лінійкою з 40+ відтінків, чим повністю зруйнувала застарілі стандарти б'юті-індустрії.</p>
+          <ul class="story-skills">
+            <li><strong>Розуміння ринку:</strong> Знаходження незаповнених ніш та задоволення реальних потреб споживачів.</li>
+            <li><strong>Маркетинг:</strong> Перетворення соціальної місії на бізнес-перевагу.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Самі змініть правила ринку.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/rihanna.jpg" alt="Ріанна" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 (непарний індекс 9): зліва фото, справа текст -->
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Соціальні проєкти та правозахист · Пакистан / Велика Британія</span>
+          <h2>Малала Юсуфзай</h2>
+          <p class="story-body">У 11 років почала вести блог про права дівчат на освіту під владою талібів, за що у 15 років пережила замах на життя. Після реабілітації вона не зупинилася: виступила в ООН, заснувала благодійний фонд і стала наймолодшою лауреаткою Нобелівської премії миру.</p>
+          <ul class="story-skills">
+            <li><strong>Публічні виступи:</strong> Мистецтво виголошувати переконливі промови на міжнародному рівні.</li>
+            <li><strong>Сміливість та стійкість:</strong> Уміння захищати свої цінності попри загрози.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>На місці страху народилися мужність і рішучість.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/malala.jpg" alt="Малала Юсуфзай" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 (парний індекс 10): справа фото, зліва текст -->
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Технології та освіта (Wikipedia) · США</span>
+          <h2>Джим Вейлс</h2>
+          <p class="story-body">Перша спроба Джима створити енциклопедію (Nupedia) зазнала невдачі через занадто повільну та закриту ієрархію рецензування науковцями. Вейлс визнав помилку і повністю змінив модель на відкрите редагування спільнотою (Wiki), створивши найбільшу в історії вільну енциклопедію.</p>
+          <ul class="story-skills">
+            <li><strong>Управління спільнотою:</strong> Створення ефективних правил саморегуляції для мільйонів користувачів.</li>
+            <li><strong>Гнучкість мислення:</strong> Здатність вчасно відмовитися від неефективної бізнес-моделі.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Довірте знання звичайним людям.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/wales.jpg" alt="Джим Вейлс" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 (непарний індекс 11): зліва фото, справа текст -->
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Програмування та ігрова індустрія (Minecraft) · Швеція</span>
+          <h2>Маркус Перссон</h2>
+          <p class="story-body">Створював гру в одиночку, працюючи системним адміністратором. На старті рання версія гри мала багато помилок і критикувалася за нестачу графіки. Перссон випустив проєкт у ранній доступ, слухав відгуки гравців і спільно виправляв баги, перетворивши інді-проєкт на найпродаванішу відеогру у світі.</p>
+          <ul class="story-skills">
+            <li><strong>Ітеративна розробка:</strong> Випуск ранніх версій продукту та їхнє постійне вдосконалення.</li>
+            <li><strong>Взаємодія з аудиторією:</strong> Уміння слухати користувачів і впроваджувати їхні ідеї.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Будуй гру разом із тими, хто в неї грає.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/persson.jpg" alt="Маркус Перссон" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 (парний індекс 12): справа фото, зліва текст -->
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Наука та винахідництво · США</span>
+          <h2>Томас Едісон</h2>
+          <p class="story-body">Створення комерційної електричної лампи розжарювання супроводжувалося тисячами невдалих лабораторних спроб. Матеріали руйнувалися, а інвестори висміювали невдачі. Едісон розглядав кожен невдалий дослід не як поразку, а як виключення непрацюючого методу.</p>
+          <ul class="story-skills">
+            <li><strong>Системне експериментування:</strong> Аналіз помилок як шлях до правильного рішення.</li>
+            <li><strong>Наполегливість:</strong> Утримання фокуса на довгостроковій меті.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Я знайшов 10 000 способів, які не працюють.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/edison.jpg" alt="Томас Едісон" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 (непарний індекс 13): зліва фото, справа текст -->
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Технології (Meta) · США</span>
+          <h2>Марк Цукерберг</h2>
+          <p class="story-body">Створивши соцмережу в студентські роки, Цукерберг пройшов через судові позови щодо авторських прав, конфлікти з ранніми партнерами та серйозні кризи довіри користувачів через безпеку даних. Компанія неодноразово змінювала вектор розвитку (перехід на мобільні платформи, штучний інтелект), адаптуючись до вимог часу.</p>
+          <ul class="story-skills">
+            <li><strong>Стратегічне бачення:</strong> Прогнозування трендів індустрії на роки вперед.</li>
+            <li><strong>Адаптивність:</strong> Трансформація компанії під час масштабних криз.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Найбільший ризик не ризикувати взагалі.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/zuckerberg.jpg" alt="Марк Цукерберг" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 (парний індекс 14): справа фото, зліва текст -->
+      <article class="story-row" data-categories="business impact">
+        <div class="story-text-col">
+          <span class="story-meta">Лідерство та полярні експедиції · Велика Британія / Ірландія</span>
+          <h2>Ернест Шеклтон</h2>
+          <p class="story-body">Під час антарктичної експедиції його корабель затонув, розчавлений кригою. Команда опинилася на дрейфуючій крижині посеред океану. Завдяки чіткій дисципліні, турботі про психологічний стан людей та рішучим діям Шеклтон зміг організувати порятунок і вивезти всіх членів команди живими.</p>
+          <ul class="story-skills">
+            <li><strong>Кризове лідерство:</strong> Збереження контролю і спокою в екстремальних умовах.</li>
+            <li><strong>Емоційний інтелект лідера:</strong> Підтримка бойового духу команди у тривалому стресі.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Оптимізм це справжня моральна мужність.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../assets/img/people/shackleton.jpg" alt="Ернест Шеклтон" loading="lazy">
+          </div>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -57,9 +404,9 @@
         <div class="footer-col">
           <h4>Навігація</h4>
           <ul>
-            <li><a href="./categories/stories.html">Історії</a></li>
-            <li><a href="./categories/mistakes.html">Помилки</a></li>
-            <li><a href="./categories/skills.html">Навички</a></li>
+            <li><a href="./stories.html">Історії</a></li>
+            <li><a href="./mistakes.html">Помилки</a></li>
+            <li><a href="./skills.html">Навички</a></li>
           </ul>
         </div>
 

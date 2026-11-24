@@ -85,3 +85,59 @@ document.addEventListener('DOMContentLoaded', () => {
         container.appendChild(span);
     });
 });
+
+
+// Фільтрація історій та чергування фото/тексту на сторінці stories.html
+document.addEventListener('DOMContentLoaded', () => {
+  const pills = document.querySelectorAll('#storiesCategoryBar .cat-pill');
+  const rows = document.querySelectorAll('#storiesFeed .story-row');
+
+  if (!pills.length || !rows.length) return;
+
+  function applyAlternatingLayout() {
+    let visibleIndex = 0;
+    rows.forEach((row) => {
+      const isHidden = row.style.display === 'none';
+      row.classList.remove('is-reversed');
+      if (!isHidden) {
+        // 0-й видимий: праворуч фото, ліворуч текст; 1-й видимий: ліворуч фото, праворуч текст
+        if (visibleIndex % 2 === 1) {
+          row.classList.add('is-reversed');
+        }
+        visibleIndex++;
+      }
+    });
+  }
+
+  function filterStories(category) {
+    pills.forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-cat') === category);
+    });
+
+    rows.forEach((row) => {
+      const cats = (row.getAttribute('data-categories') || '').split(/\s+/);
+      if (category === 'all' || cats.includes(category)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    applyAlternatingLayout();
+  }
+
+  pills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selectedCat = btn.getAttribute('data-cat');
+      filterStories(selectedCat);
+    });
+  });
+
+  const initialHash = window.location.hash.replace('#', '');
+  const validHashCats = ['design', 'tech', 'business', 'impact'];
+  if (validHashCats.includes(initialHash)) {
+    filterStories(initialHash);
+  } else {
+    applyAlternatingLayout();
+  }
+});
