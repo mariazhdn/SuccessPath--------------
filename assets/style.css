@@ -74,6 +74,12 @@ body {
   transition: width 0.6s ease;
 }
 
+.lang-btn:hover,
+.lang-btn.active {
+  opacity: 1;
+  font-weight: 700; 
+  text-decoration: none;
+}
 .brand:hover::after,
 .site-header nav a:hover::after,
 .lang-btn:hover::after {
@@ -316,6 +322,133 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(22px, 5vw, 46px);
 }
+
+.page-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  z-index: 100;
+  pointer-events: none;
+}
+
+body.dimmed .page-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-card.interactive-card {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.image-card.interactive-card.active-hover-card {
+  z-index: 105;
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.interactive-section {
+  position: relative;
+}
+
+.floating-portrait-container {
+  position: absolute;
+  top: 50%;
+  width: min(20%, 390px);
+  height: min(82%, 740px);
+  min-height: 380px;
+  transform: translateY(-50%) scale(0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 106;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.floating-portrait-container.floating-left {
+  left: clamp(20px, 3.5%, 64px);
+  right: auto;
+}
+
+.floating-portrait-container.floating-right {
+  right: clamp(20px, 3.5%, 64px);
+  left: auto;
+}
+
+.floating-portrait-container.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1);
+}
+
+.floating-portrait-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-inner-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  gap: 8px;
+  background: rgba(17, 27, 47, 0.85); /* Адаптировано под --navy */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  text-align: center;
+}
+
+.interactive-card:hover .card-inner-content {
+  opacity: 1;
+}
+
+.badge-text {
+  background: var(--cream);
+  color: var(--navy);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transform: translateY(10px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.interactive-card:hover .badge-text {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.interactive-card:hover .badge-text:nth-child(1) { transition-delay: 0.05s; }
+.interactive-card:hover .badge-text:nth-child(2) { transition-delay: 0.12s; }
+.interactive-card:hover .badge-text:nth-child(3) { transition-delay: 0.20s; }
 
 .image-card {
   display: block;
@@ -608,6 +741,10 @@ body {
   .skills {
     min-height: 620px;
     padding-top: 56px;
+  }
+
+  .floating-portrait-container {
+    display: none;
   }
 }
 

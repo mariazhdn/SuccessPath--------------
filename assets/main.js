@@ -31,6 +31,129 @@ document.addEventListener('DOMContentLoaded', () => {
       behavior: 'smooth'
     });
   });
+
+
+  //
+
+  // Інтерактивні картки, портрети та затемнення
+  const interactiveCards = document.querySelectorAll('.interactive-card');
+  const floatingContainer = document.getElementById('floatingContainer');
+  const floatingImg = document.getElementById('floatingImg');
+  let activeCard = null;
+  let deactivateTimer = null;
+
+  // Підготовка зображень і текстових плашок
+  interactiveCards.forEach((card) => {
+    const defaultImg = card.getAttribute('data-img');
+    if (defaultImg) {
+      card.style.backgroundImage = `url("${defaultImg}")`;
+    }
+
+    const innerContainer = card.querySelector('.card-inner-content');
+    const textsJson = card.getAttribute('data-texts');
+
+    if (textsJson && innerContainer) {
+      try {
+        const textsArray = JSON.parse(textsJson);
+        innerContainer.replaceChildren();
+
+        textsArray.forEach((text) => {
+          const badge = document.createElement('span');
+          badge.className = 'badge-text';
+          badge.textContent = text;
+          innerContainer.appendChild(badge);
+        });
+      } catch (error) {
+        console.error('Помилка парсингу текстів для картки:', error);
+      }
+    }
+  });
+
+  function activateCard(card) {
+    if (!card) return;
+    if (deactivateTimer) {
+      clearTimeout(deactivateTimer);
+      deactivateTimer = null;
+    }
+    if (activeCard === card) return;
+
+    if (activeCard) {
+      activeCard.classList.remove('active-hover-card');
+    }
+
+    activeCard = card;
+    activeCard.classList.add('active-hover-card');
+    document.body.classList.add('dimmed');
+
+    const portraitSrc =
+      card.getAttribute('data-hover-img') || card.getAttribute('data-img');
+
+    if (portraitSrc && floatingImg && floatingContainer) {
+      // Перемещаем изображение в активный раздел: absolute привязывается к нему.
+      const activeSection = card.closest('.interactive-section');
+      if (activeSection && floatingContainer.parentElement !== activeSection) {
+        activeSection.appendChild(floatingContainer);
+      }
+
+      // Карточки 1 и 3 показывают портрет слева, 2 и 4 — справа.
+      const cardsInGrid = Array.from(card.parentElement.querySelectorAll('.interactive-card'));
+      const cardIndex = cardsInGrid.indexOf(card);
+      floatingContainer.classList.remove('floating-left', 'floating-right');
+      floatingContainer.classList.add(cardIndex % 2 === 0 ? 'floating-left' : 'floating-right');
+
+      floatingImg.src = portraitSrc;
+      floatingContainer.classList.add('visible');
+    } else if (floatingContainer) {
+      floatingContainer.classList.remove('visible');
+    }
+  }
+
+  function deactivateCard() {
+    if (!activeCard) return;
+
+    activeCard.classList.remove('active-hover-card');
+    activeCard = null;
+    document.body.classList.remove('dimmed');
+
+    if (floatingContainer) {
+      floatingContainer.classList.remove('visible');
+    }
+  }
+
+  // Делегування подій запобігає миготінню при переході між картками.
+  document.addEventListener('pointerover', (event) => {
+    const card = event.target.closest?.('.interactive-card');
+    if (card) activateCard(card);
+  });
+
+  document.addEventListener('pointerout', (event) => {
+    const card = event.target.closest?.('.interactive-card');
+    if (!card || card.contains(event.relatedTarget)) return;
+
+    const nextCard = event.relatedTarget?.closest?.('.interactive-card');
+    if (nextCard) {
+      activateCard(nextCard);
+    } else {
+      // Невелика затримка дає змогу перейти через проміжок між картками
+      // без короткочасного вимкнення затемнення.
+      deactivateTimer = setTimeout(() => {
+        deactivateCard();
+        deactivateTimer = null;
+      }, 80);
+    }
+  });
+
+  // Підтримка клавіатурної навігації
+  document.addEventListener('focusin', (event) => {
+    const card = event.target.closest?.('.interactive-card');
+    if (card) activateCard(card);
+  });
+
+  document.addEventListener('focusout', (event) => {
+    if (activeCard && !activeCard.contains(event.relatedTarget)) {
+      deactivateCard();
+    }
+  });
 });
 
 
@@ -141,3 +264,4 @@ document.addEventListener('DOMContentLoaded', () => {
     applyAlternatingLayout();
   }
 });
+
