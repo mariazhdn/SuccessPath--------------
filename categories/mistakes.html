@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -16,9 +15,9 @@
   <header class="site-header">
     <a class="brand" href="../index.html">ШляхУспіху</a>
     <nav aria-label="Головна навігація">
-      <a href="/categories/stories.html">Історії</a>
-      <a href="/categories/mistakes.html" class="active-nav">Невдачі & Уроки</a>
-      <a href="/categories/skills.html">Навички</a>
+      <a href="./stories.html">Історії</a>
+      <a href="./mistakes.html" class="active-nav">Невдачі & Уроки</a>
+      <a href="./skills.html">Навички</a>
 
       <div class="lang-switcher">
         <button class="lang-btn active" data-lang="uk">UA</button>
@@ -29,364 +28,319 @@
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero-inner">
-        <span class="page-kicker">Досвід через помилки</span>
-        <h1>Невдачі, що перетворилися на <span>уроки успіху</span></h1>
-        <p>За кожним великим досягненням стоять помилки, відмови та складні рішення. Ми зібрали історії людей, які зіткнулися з серйозними труднощами, змогли проаналізувати свої невдачі та використати їх як можливість для розвитку.</p>
+    <!-- Маленький хедер вибору категорії -->
+    <div class="stories-cat-header" role="navigation" aria-label="Фільтр помилок за сферами">
+      <div class="stories-cat-inner">
+        <div class="stories-cat-pills" id="storiesCategoryBar">
+          <button type="button" class="cat-pill active" data-cat="all">Усі історії (15)</button>
+          <button type="button" class="cat-pill" data-cat="crisis">Кризи та фінансові невдачі</button>
+          <button type="button" class="cat-pill" data-cat="tech">Технічні помилки та провали</button>
+          <button type="button" class="cat-pill" data-cat="leadership">Помилки управління та комунікації</button>
+          <button type="button" class="cat-pill" data-cat="mindset">Психологічні труднощі та тиск</button>
+        </div>
       </div>
-    </section>
+    </div>
 
-    <section class="skills-catalog">
-      <div class="filter-bar" role="group" aria-label="Фільтр помилок за сферами">
-        <button class="filter-btn active" data-filter="all">Усі історії (15)</button>
-        <button class="filter-btn" data-filter="crisis">Кризи та фінансові невдачі</button>
-        <button class="filter-btn" data-filter="tech">Технічні помилки та провали</button>
-        <button class="filter-btn" data-filter="leadership">Помилки управління та комунікації</button>
-        <button class="filter-btn" data-filter="mindset">Психологічні труднощі та тиск</button>
-      </div>
-
-      <div class="skills-grid" id="skillsGrid">
-
-        <!-- 1. Мелані Перкінс -->
-        <article class="skill-card" data-category="leadership mindset">
-          <div class="skill-portrait">
+    <section class="stories-feed" id="storiesFeed">
+      <!-- 1 -->
+      <article class="story-row" data-categories="leadership mindset">
+        <div class="story-text-col">
+          <span class="story-meta">Дизайн & Бізнес · Canva</span>
+          <h2>Мелані Перкінс</h2>
+          <p class="story-body"><strong>Понад 100 відмов інвесторів:</strong> На початку розвитку Canva Мелані отримала понад 100 відмов від венчурних інвесторів. Її ідею вважали занадто простою та неперспективною.</p>
+          <p class="story-body"><strong>Помилка в презентації ідеї:</strong> Початкова стратегія пітчингу не дозволяла достатньо переконливо показати цінність продукту. Мелані переглянула підхід до презентацій та навчилася краще доносити свою ідею.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Коли кажуть "ні", це означає лише одне: змінити спосіб розповіді.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/perkins.jpg" alt="Мелані Перкінс" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Дизайн & Бізнес</span>
-            <span class="skill-person">Мелані Перкінс · Canva</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Понад 100 відмов інвесторів</h3>
-              <p>На початку розвитку Canva Мелані отримала понад 100 відмов від венчурних інвесторів. Її ідею вважали занадто простою та неперспективною.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Помилка в презентації ідеї</h3>
-              <p>Початкова стратегія пітчингу не дозволяла достатньо переконливо показати цінність продукту. Мелані переглянула підхід до презентацій та навчилася краще доносити свою ідею.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Коли кажуть "ні", це означає лише одне: змінити спосіб розповіді».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 2. Ілон Маск -->
-        <article class="skill-card" data-category="crisis tech">
-          <div class="skill-portrait">
+      <!-- 2 -->
+      <article class="story-row" data-categories="crisis tech">
+        <div class="story-text-col">
+          <span class="story-meta">Технології & Інженерія · SpaceX, Tesla</span>
+          <h2>Ілон Маск</h2>
+          <p class="story-body"><strong>Три невдалі запуски ракет:</strong> У 2008 році SpaceX зіткнулася з трьома невдалими запусками ракет поспіль. Компанія опинилася на межі банкрутства через технічні проблеми та нестачу фінансування.</p>
+          <p class="story-body"><strong>Загроза втрати бізнесу:</strong> Tesla та SpaceX перебували у критичному фінансовому становищі. Маск ризикував останніми особистими статками, щоб продовжити роботу компаній та знайти рішення проблем.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Якщо речі не зазнають невдач, ви недостатньо інноваційні.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/musk.jpg" alt="Ілон Маск" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Технології & Інженерія</span>
-            <span class="skill-person">Ілон Маск · SpaceX, Tesla</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Три невдалі запуски ракет</h3>
-              <p>У 2008 році SpaceX зіткнулася з трьома невдалими запусками ракет поспіль. Компанія опинилася на межі банкрутства через технічні проблеми та нестачу фінансування.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Загроза втрати бізнесу</h3>
-              <p>Tesla та SpaceX перебували у критичному фінансовому становищі. Маск ризикував останніми особистими статками, щоб продовжити роботу компаній та знайти рішення проблем.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Якщо речі не зазнають невдач, ви недостатньо інноваційні».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 3. Симона Байлз -->
-        <article class="skill-card" data-category="mindset">
-          <div class="skill-portrait">
+      <!-- 3 -->
+      <article class="story-row" data-categories="mindset">
+        <div class="story-text-col">
+          <span class="story-meta">Спорт вищих досягнень · США</span>
+          <h2>Симона Байлз</h2>
+          <p class="story-body"><strong>Втрата просторової орієнтації:</strong> На Олімпіаді в Токіо спортсменка зіткнулася з явищем twisties — втратою орієнтації під час виконання складних елементів у повітрі. Це створювало серйозну загрозу її фізичній безпеці.</p>
+          <p class="story-body"><strong>Психологічна криза та тиск:</strong> Через сильний суспільний тиск і психологічне виснаження Байлз була змушена знятися з частини змагань. Вона поставила власне здоров'я вище за очікування публіки та згодом повернулася у великий спорт.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Іноді відступити — це єдиний спосіб врятувати себе.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/biles.jpg" alt="Симона Байлз" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Спорт вищих досягнень</span>
-            <span class="skill-person">Симона Байлз · США</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Втрата просторової орієнтації</h3>
-              <p>На Олімпіаді в Токіо спортсменка зіткнулася з явищем twisties — втратою орієнтації під час виконання складних елементів у повітрі. Це створювало серйозну загрозу її фізичній безпеці.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Психологічна криза та тиск</h3>
-              <p>Через сильний суспільний тиск і психологічне виснаження Байлз була змушена знятися з частини змагань. Вона поставила власне здоров'я вище за очікування публіки та згодом повернулася у великий спорт.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Іноді відступити — це єдиний спосіб врятувати себе».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 4. Віталік Бутерін -->
-        <article class="skill-card" data-category="tech leadership">
-          <div class="skill-portrait">
+      <!-- 4 -->
+      <article class="story-row" data-categories="tech leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Програмування & Блокчейн · Ethereum</span>
+          <h2>Віталік Бутерін</h2>
+          <p class="story-body"><strong>Технічні проблеми та вразливості:</strong> Під час створення Ethereum розробник зіткнувся зі складними технічними викликами та загрозами безпеці програмного коду, які могли поставити під загрозу роботу платформи.</p>
+          <p class="story-body"><strong>Скептицизм професійної спільноти:</strong> Ідея децентралізованої платформи викликала недовіру традиційних фінансистів. Для вдосконалення проєкту Бутерін залучив міжнародну спільноту розробників до відкритої роботи над кодом.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Визнавайте вразливості та дозвольте спільноті зробити код сильнішим.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/buterin.jpg" alt="Віталік Бутерін" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Програмування & Блокчейн</span>
-            <span class="skill-person">Віталік Бутерін · Ethereum</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Технічні проблеми та вразливості</h3>
-              <p>Під час створення Ethereum розробник зіткнувся зі складними технічними викликами та загрозами безпеці програмного коду, які могли поставити під загрозу роботу платформи.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Скептицизм професійної спільноти</h3>
-              <p>Ідея децентралізованої платформи викликала недовіру традиційних фінансистів. Для вдосконалення проєкту Бутерін залучив міжнародну спільноту розробників до відкритої роботи над кодом.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Визнавайте вразливості та дозвольте спільноті зробити код сильнішим».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 5. Боян Слат -->
-        <article class="skill-card" data-category="tech">
-          <div class="skill-portrait">
+      <!-- 5 -->
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Наука & Екологія · The Ocean Cleanup</span>
+          <h2>Боян Слат</h2>
+          <p class="story-body"><strong>Скептицизм наукової спільноти:</strong> Після презентації ідеї очищення океану від пластику науковці вважали запропонований метод нереалістичним і сумнівалися в його ефективності.</p>
+          <p class="story-body"><strong>Невдалі прототипи:</strong> Перші конструкції системи очищення ламалися під час штормів у відкритому океані. Слат проаналізував недоліки, залучив морських експертів і переробив конструкцію.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Невдалий тест цінніший за тисячу симуляцій.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/slat.jpg" alt="Боян Слат" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Наука & Екологія</span>
-            <span class="skill-person">Боян Слат · The Ocean Cleanup</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Скептицизм наукової спільноти</h3>
-              <p>Після презентації ідеї очищення океану від пластику науковці вважали запропонований метод нереалістичним і сумнівалися в його ефективності.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Невдалі прототипи</h3>
-              <p>Перші конструкції системи очищення ламалися під час штормів у відкритому океані. Слат проаналізував недоліки, залучив морських експертів і переробив конструкцію.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Невдалий тест цінніший за тисячу симуляцій».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 6. Браян Ческі -->
-        <article class="skill-card" data-category="crisis leadership">
-          <div class="skill-portrait">
+      <!-- 6 -->
+      <article class="story-row" data-categories="crisis leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Підприємництво & Туризм · Airbnb</span>
+          <h2>Браян Ческі</h2>
+          <p class="story-body"><strong>Борги на початку розвитку:</strong> На початку існування Airbnb засновники накопичили значні борги та мали проблеми з фінансуванням. Щоб вижити, вони навіть продавали коробки з пластівцями.</p>
+          <p class="story-body"><strong>Втрата 80% бізнесу:</strong> Під час пандемії COVID-19 компанія втратила близько 80% бізнесу за кілька тижнів. Ческі довелося скорочувати витрати, ухвалювати складні кадрові рішення та змінювати стратегію компанії.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Будь чесним і сфокусуйся на головному.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/chesky.jpg" alt="Браян Ческі" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Підприємництво & Туризм</span>
-            <span class="skill-person">Браян Ческі · Airbnb</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Борги на початку розвитку</h3>
-              <p>На початку існування Airbnb засновники накопичили значні борги та мали проблеми з фінансуванням. Щоб вижити, вони навіть продавали коробки з пластівцями.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Втрата 80% бізнесу</h3>
-              <p>Під час пандемії COVID-19 компанія втратила близько 80% бізнесу за кілька тижнів. Ческі довелося скорочувати витрати, ухвалювати складні кадрові рішення та змінювати стратегію компанії.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Будь чесним і сфокусуйся на головному».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 7. Наомі Осака -->
-        <article class="skill-card" data-category="mindset leadership">
-          <div class="skill-portrait">
+      <!-- 7 -->
+      <article class="story-row" data-categories="mindset leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Спорт & Медіа · Японія / США</span>
+          <h2>Наомі Осака</h2>
+          <p class="story-body"><strong>Психологічне виснаження:</strong> Тенісистка тривалий час боролася з депресією та сильним психологічним тиском з боку медіа й суспільства, що негативно впливало на її стан.</p>
+          <p class="story-body"><strong>Конфлікт зі спортивними організаціями:</strong> Осака відмовилася від пресконференцій задля захисту свого ментального здоров'я, попри ризик фінансових санкцій і критику з боку організаторів турнірів.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Подбай про себе і не бійся наслідків.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/osaka.jpg" alt="Наомі Осака" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Спорт & Медіа</span>
-            <span class="skill-person">Наомі Осака · Японія / США</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Психологічне виснаження</h3>
-              <p>Тенісистка тривалий час боролася з депресією та сильним психологічним тиском з боку медіа й суспільства, що негативно впливало на її стан.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Конфлікт зі спортивними організаціями</h3>
-              <p>Осака відмовилася від пресконференцій задля захисту свого ментального здоров'я, попри ризик фінансових санкцій і критику з боку організаторів турнірів.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Подбай про себе і не бійся наслідків».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 8. Палмер Лаки -->
-        <article class="skill-card" data-category="tech crisis">
-          <div class="skill-portrait">
+      <!-- 8 -->
+      <article class="story-row" data-categories="tech crisis">
+        <div class="story-text-col">
+          <span class="story-meta">Інновації & HardTech · Oculus VR, Anduril</span>
+          <h2>Палмер Лаки</h2>
+          <p class="story-body"><strong>Загроза банкрутства:</strong> На початку розвитку Oculus VR проєкт зіткнувся з фінансовими труднощами та ризиком припинення існування. Для продовження роботи потрібно було знайти інвесторів.</p>
+          <p class="story-body"><strong>Корпоративні та медійні скандали:</strong> Після успіху Oculus Лаки зіткнувся з публічною критикою та скандалами. Попри репутаційні труднощі, він зосередився на нових технологічних проєктах і створив Anduril.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Спрямуй злість у створення нових технологій.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/luckey.jpg" alt="Палмер Лаки" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Інновації & HardTech</span>
-            <span class="skill-person">Палмер Лаки · Oculus VR, Anduril</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Загроза банкрутства</h3>
-              <p>На початку розвитку Oculus VR проєкт зіткнувся з фінансовими труднощами та ризиком припинення існування. Для продовження роботи потрібно було знайти інвесторів.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Корпоративні та медійні скандали</h3>
-              <p>Після успіху Oculus Лаки зіткнувся з публічною критикою та скандалами. Попри репутаційні труднощі, він зосередився на нових технологічних проєктах і створив Anduril.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Спрямуй злість у створення нових технологій».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 9. Ріанна -->
-        <article class="skill-card" data-category="leadership">
-          <div class="skill-portrait">
+      <!-- 9 -->
+      <article class="story-row" data-categories="leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Креатив & Ритейл · Fenty Beauty</span>
+          <h2>Ріанна</h2>
+          <p class="story-body"><strong>Ігнорування потреб споживачів:</strong> На ринку косметики більшість брендів не враховували потреби людей із темними відтінками шкіри, пропонуючи обмежений вибір тональних засобів.</p>
+          <p class="story-body"><strong>Застарілі стандарти індустрії:</strong> Косметична індустрія тривалий час орієнтувалася на вузьку аудиторію. Ріанна вирішила проблему, створивши Fenty Beauty з лінійкою понад 40 відтінків тонального засобу.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Самі змініть правила ринку.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/rihanna.jpg" alt="Ріанна" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Креатив & Ритейл</span>
-            <span class="skill-person">Ріанна · Fenty Beauty</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Ігнорування потреб споживачів</h3>
-              <p>На ринку косметики більшість брендів не враховували потреби людей із темними відтінками шкіри, пропонуючи обмежений вибір тональних засобів.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Застарілі стандарти індустрії</h3>
-              <p>Косметична індустрія тривалий час орієнтувалася на вузьку аудиторію. Ріанна вирішила проблему, створивши Fenty Beauty з лінійкою понад 40 відтінків тонального засобу.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Самі змініть правила ринку».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 10. Малала Юсуфзай -->
-        <article class="skill-card" data-category="mindset leadership">
-          <div class="skill-portrait">
+      <!-- 10 -->
+      <article class="story-row" data-categories="mindset leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Соціальні проєкти · Фонд Малали</span>
+          <h2>Малала Юсуфзай</h2>
+          <p class="story-body"><strong>Загроза через громадську діяльність:</strong> У 11 років Малала почала вести блог про право дівчат на освіту під владою талібів. Її відкриті висловлювання зробили її мішенню для радикальних угруповань.</p>
+          <p class="story-body"><strong>Замах на життя:</strong> У 15 років Малала пережила збройний напад і тривалу реабілітацію. Попри пережите, вона продовжила боротьбу за право дівчат на освіту та стала лауреаткою Нобелівської премії миру.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>На місці страху народилися мужність і рішучість.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/malala.jpg" alt="Малала Юсуфзай" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Соціальні проєкти</span>
-            <span class="skill-person">Малала Юсуфзай · Фонд Малали</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Загроза через громадську діяльність</h3>
-              <p>У 11 років Малала почала вести блог про право дівчат на освіту під владою талібів. Її відкриті висловлювання зробили її мішенню для радикальних угруповань.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Замах на життя</h3>
-              <p>У 15 років Малала пережила збройний напад і тривалу реабілітацію. Попри пережите, вона продовжила боротьбу за право дівчат на освіту та стала лауреаткою Нобелівської премії миру.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«На місці страху народилися мужність і рішучість».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 11. Джим Вейлс -->
-        <article class="skill-card" data-category="tech crisis">
-          <div class="skill-portrait">
+      <!-- 11 -->
+      <article class="story-row" data-categories="tech crisis">
+        <div class="story-text-col">
+          <span class="story-meta">Технології & Освіта · Wikipedia</span>
+          <h2>Джим Вейлс</h2>
+          <p class="story-body"><strong>Провал проєкту Nupedia:</strong> Перша спроба створити онлайн-енциклопедію виявилася невдалою. Nupedia розвивалася надто повільно через складну та закриту систему рецензування статей науковцями.</p>
+          <p class="story-body"><strong>Неефективна модель роботи:</strong> Сувора ієрархія обмежувала кількість нових матеріалів і гальмувала розвиток проєкту. Вейлс визнав недоліки системи та перейшов до відкритого редагування статей спільнотою, створивши Wikipedia.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Довірте знання звичайним людям.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/wales.jpg" alt="Джим Вейлс" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Технології & Освіта</span>
-            <span class="skill-person">Джим Вейлс · Wikipedia</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Провал проєкту Nupedia</h3>
-              <p>Перша спроба створити онлайн-енциклопедію виявилася невдалою. Nupedia розвивалася надто повільно через складну та закриту систему рецензування статей науковцями.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Неефективна модель роботи</h3>
-              <p>Сувора ієрархія обмежувала кількість нових матеріалів і гальмувала розвиток проєкту. Вейлс визнав недоліки системи та перейшов до відкритого редагування статей спільнотою, створивши Wikipedia.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Довірте знання звичайним людям».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 12. Маркус Перссон -->
-        <article class="skill-card" data-category="tech">
-          <div class="skill-portrait">
+      <!-- 12 -->
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Геймдев & Програмування · Minecraft</span>
+          <h2>Маркус Перссон</h2>
+          <p class="story-body"><strong>Недосконала рання версія гри:</strong> На початку Minecraft мала багато технічних помилок, а її графіку критикували за простоту та недостатню деталізацію.</p>
+          <p class="story-body"><strong>Баги та критика гравців:</strong> Перссон випустив гру в ранньому доступі та зіткнувся з численними зауваженнями користувачів. Він прислухався до відгуків, виправляв помилки та поступово вдосконалював проєкт.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Будуй гру разом із тими, хто в неї грає.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/persson.jpg" alt="Маркус Перссон" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Геймдев & Програмування</span>
-            <span class="skill-person">Маркус Перссон · Minecraft</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Недосконала рання версія гри</h3>
-              <p>На початку Minecraft мала багато технічних помилок, а її графіку критикували за простоту та недостатню деталізацію.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Баги та критика гравців</h3>
-              <p>Перссон випустив гру в ранньому доступі та зіткнувся з численними зауваженнями користувачів. Він прислухався до відгуків, виправляв помилки та поступово вдосконалював проєкт.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Будуй гру разом із тими, хто в неї грає».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 13. Томас Едісон -->
-        <article class="skill-card" data-category="tech mindset">
-          <div class="skill-portrait">
+      <!-- 13 -->
+      <article class="story-row" data-categories="tech mindset">
+        <div class="story-text-col">
+          <span class="story-meta">Наука & Винахідництво · США</span>
+          <h2>Томас Едісон</h2>
+          <p class="story-body"><strong>Тисячі невдалих експериментів:</strong> Під час розробки комерційної електричної лампи розжарювання Едісон провів тисячі дослідів. Матеріали руйнувалися, а багато експериментальних рішень виявлялися непридатними.</p>
+          <p class="story-body"><strong>Скепсис та критика:</strong> Невдалі досліди викликали сумніви з боку інвесторів та оточення. Замість того щоб припинити роботу, винахідник аналізував результати й виключав методи, які не працювали.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Я знайшов 10 000 способів, які не працюють.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/edison.jpg" alt="Томас Едісон" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Наука & Винахідництво</span>
-            <span class="skill-person">Томас Едісон · США</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Тисячі невдалих експериментів</h3>
-              <p>Під час розробки комерційної електричної лампи розжарювання Едісон провів тисячі дослідів. Матеріали руйнувалися, а багато експериментальних рішень виявлялися непридатними.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Скептицизм та критика</h3>
-              <p>Невдалі досліди викликали сумніви з боку інвесторів та оточення. Замість того щоб припинити роботу, винахідник аналізував результати й виключав методи, які не працювали.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Я знайшов 10 000 способів, які не працюють».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 14. Марк Цукерберг -->
-        <article class="skill-card" data-category="crisis leadership">
-          <div class="skill-portrait">
+      <!-- 14 -->
+      <article class="story-row" data-categories="crisis leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Технології & Платформи · Meta</span>
+          <h2>Марк Цукерберг</h2>
+          <p class="story-body"><strong>Судові позови та конфлікти:</strong> На початку розвитку Facebook Цукерберг зіткнувся із судовими позовами щодо авторських прав та конфліктами з ранніми партнерами компанії.</p>
+          <p class="story-body"><strong>Кризи довіри користувачів:</strong> Meta неодноразово опинялася під критикою через проблеми із захистом персональних даних. Компанії довелося змінювати підходи до розвитку продуктів, безпеки та технологічних інновацій.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Найбільший ризик — не ризикувати взагалі.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/zuckerberg.jpg" alt="Марк Цукерберг" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Технології & Платформи</span>
-            <span class="skill-person">Марк Цукерберг · Meta</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Судові позови та конфлікти</h3>
-              <p>На початку розвитку Facebook Цукерберг зіткнувся із судовими позовами щодо авторських прав та конфліктами з ранніми партнерами компанії.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Кризи довіри користувачів</h3>
-              <p>Meta неодноразово опинялася під критикою через проблеми із захистом персональних даних. Компанії довелося змінювати підходи до розвитку продуктів, безпеки та технологічних інновацій.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Найбільший ризик — не ризикувати взагалі».</blockquote>
-        </article>
+        </div>
+      </article>
 
-        <!-- 15. Ернест Шеклтон -->
-        <article class="skill-card" data-category="crisis leadership">
-          <div class="skill-portrait">
+      <!-- 15 -->
+      <article class="story-row" data-categories="crisis leadership">
+        <div class="story-text-col">
+          <span class="story-meta">Лідерство & Експедиції · Антарктика</span>
+          <h2>Ернест Шеклтон</h2>
+          <p class="story-body"><strong>Втрата експедиційного корабля:</strong> Під час антарктичної експедиції корабель Endurance був затиснутий кригою та згодом затонув. Команда залишилася без судна посеред крижаного океану.</p>
+          <p class="story-body"><strong>Загроза життю всієї команди:</strong> Експедиція опинилася в умовах ізоляції, холоду та постійної небезпеки. Шеклтон зіткнувся з необхідністю організувати порятунок і зберегти життя кожного учасника команди.</p>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Оптимізм — це справжня моральна мужність.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
             <img src="../assets/img/people/shackleton.jpg" alt="Ернест Шеклтон" loading="lazy">
           </div>
-          <div class="skill-card-header">
-            <span class="skill-domain">Лідерство & Експедиції</span>
-            <span class="skill-person">Ернест Шеклтон · Антарктика</span>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item">
-              <h3>Втрата експедиційного корабля</h3>
-              <p>Під час антарктичної експедиції корабель Endurance був затиснутий кригою та згодом затонув. Команда залишилася без судна посеред крижаного океану.</p>
-            </div>
-            <div class="skill-item">
-              <h3>Загроза життю всієї команди</h3>
-              <p>Експедиція опинилася в умовах ізоляції, холоду та постійної небезпеки. Шеклтон зіткнувся з необхідністю організувати порятунок і зберегти життя кожного учасника команди.</p>
-            </div>
-          </div>
-          <blockquote class="skill-quote">«Оптимізм — це справжня моральна мужність».</blockquote>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="manifesto">
-      <div class="quote-card">
-        <span class="quote-mark open">“</span>
-        <p class="closing-copy">Помилки — це не кінець шляху, а частина досвіду. Важливо не уникати невдач, а вміти аналізувати їх, знаходити рішення та рухатися вперед.</p>
-        <span class="quote-mark close">”</span>
-      </div>
+        </div>
+      </article>
     </section>
   </main>
 
@@ -405,9 +359,9 @@
         <div class="footer-col">
           <h4>Навігація</h4>
           <ul>
-            <li><a href="/categories/stories.html">Історії</a></li>
-            <li><a href="/categories/mistakes.html">Помилки</a></li>
-            <li><a href="/categories/skills.html">Навички</a></li>
+            <li><a href="./stories.html">Історії</a></li>
+            <li><a href="./mistakes.html">Помилки</a></li>
+            <li><a href="./skills.html">Навички</a></li>
           </ul>
         </div>
 
@@ -429,30 +383,5 @@
   </footer>
 
   <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="На самий верх"><span class="material-symbols-outlined">arrow_upward</span></button>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const skillCards = document.querySelectorAll('.skill-card');
-
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterButtons.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const filter = btn.getAttribute('data-filter');
-
-          skillCards.forEach(card => {
-            const categories = card.getAttribute('data-category');
-            if (filter === 'all' || categories.includes(filter)) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
-    });
-  </script>
 </body>
 </html>

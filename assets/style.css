@@ -77,7 +77,6 @@ body {
 .lang-btn:hover,
 .lang-btn.active {
   opacity: 1;
-  font-weight: 700; 
   text-decoration: none;
 }
 .brand:hover::after,
