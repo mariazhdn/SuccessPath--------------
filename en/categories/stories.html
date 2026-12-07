@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Success and failure stories of outstanding people: design, technology, business, sport and social projects.">
+  <title>Stories — Path to Success</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_upward" />
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">SuccessPath</a>
+    <nav aria-label="Main navigation">
+      <a href="./stories.html" class="active-nav">Stories</a>
+      <a href="./mistakes.html">Failures &amp; Lessons</a>
+      <a href="./skills.html">Skills</a>
+
+      <div class="lang-switcher">
+        <a class="lang-btn" href="../../categories/stories.html" data-lang="uk" hreflang="uk">UA</a>
+        <span class="lang-divider">|</span>
+        <a class="lang-btn active" href="#" data-lang="en" aria-current="true">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Category filter -->
+  <div class="stories-cat-header" role="navigation" aria-label="Story category selection">
+      <div class="stories-cat-inner">
+        <div class="stories-cat-pills" id="storiesCategoryBar">
+          <button type="button" class="cat-pill active" data-cat="all">All (15)</button>
+          <button type="button" class="cat-pill" data-cat="design">Design & creativity</button>
+          <button type="button" class="cat-pill" data-cat="tech">Technology & science</button>
+          <button type="button" class="cat-pill" data-cat="business">Business & leadership</button>
+          <button type="button" class="cat-pill" data-cat="impact">Sport & impact</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="stories-feed" id="storiesFeed">
+      <article class="story-row" data-categories="design business">
+        <div class="story-text-col">
+          <span class="story-meta">Creativity, design & entrepreneurship · Australia</span>
+          <h2>Melanie Perkins (Canva)</h2>
+          <p class="story-body">Before creating the Canva platform, Melanie received more than 100 rejections from venture investors in Silicon Valley. Her startup was considered too simple and unpromising. She did not give up: she completely reworked her pitching strategy, learned to communicate the product’s value to investors more clearly and eventually built a global company now valued in the billions.</p>
+          <ul class="story-skills">
+            <li><strong>Pitching skill:</strong> The ability to present an idea to investors clearly and persuasively.</li>
+            <li><strong>Emotional resilience (Resilience):</strong> The ability to treat rejection as a tool for improvement.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>When people say “no”, it only means one thing: change the way you tell the story.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/perkins.jpg" alt="Melanie Perkins" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Technology, engineering & science · South Africa / USA</span>
+          <h2>Elon Musk (SpaceX, Tesla)</h2>
+          <p class="story-body">In 2008, Tesla and SpaceX were one step away from bankruptcy after three failed rocket launches in a row and a lack of funding. Musk risked his last personal savings. Through strict process optimization, extra work hours and an engineering rethink of production, he managed the first successful rocket launch and saved the business.</p>
+          <ul class="story-skills">
+            <li><strong>Crisis management:</strong> Focusing all resources on solving critical challenges.</li>
+            <li><strong>Time management:</strong> Successfully managing several large projects under tight deadlines.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>If things are not failing, you are not innovating enough.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/musk.jpg" alt="Elon Musk" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Sport · USA</span>
+          <h2>Simone Biles</h2>
+          <p class="story-body">The multiple Olympic champion faced a psychological crisis at the Tokyo Olympics after losing spatial orientation in the air (the “twisties”) under strong public pressure. She openly spoke about burnout, withdrew from competition for safety reasons, went through rehabilitation and triumphantly returned to elite sport.</p>
+          <ul class="story-skills">
+            <li><strong>Emotional intelligence:</strong> The ability to recognize personal limits and signs of burnout in time.</li>
+            <li><strong>Self-regulation:</strong> The ability to put mental health above society’s expectations.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Sometimes stepping back is the only way to save yourself.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/biles.jpg" alt="Simone Biles" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Programming & blockchain · Canada</span>
+          <h2>Vitalik Buterin</h2>
+          <p class="story-body">After creating the decentralized Ethereum platform at the age of 19, the programmer faced skepticism from traditional financiers, complex technical challenges and security threats in the code. Through open communication, the Israeli-Canadian developer united a global community of programmers to keep improving the platform.</p>
+          <ul class="story-skills">
+            <li><strong>Programming & systems architecture:</strong> Building complex technical platforms from scratch.</li>
+            <li><strong>Community work:</strong> The ability to unite global developer teams around an open IT project.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Acknowledge vulnerabilities and let the community make the code stronger.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/buterin.jpg" alt="Vitalik Buterin" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech impact">
+        <div class="story-text-col">
+          <span class="story-meta">Science, ecology & technology · Netherlands</span>
+          <h2>Boyan Slat</h2>
+          <p class="story-body">He founded The Ocean Cleanup at the age of 18. The scientific community initially considered his idea of passively cleaning plastic from the ocean unrealistic, and the first prototypes broke apart in open-ocean storms. Slat treated this as an engineering lesson, brought in marine experts and redesigned the structure.</p>
+          <ul class="story-skills">
+            <li><strong>Critical thinking:</strong> Deep analysis of design flaws in prototypes under real storm conditions, and their refinement.</li>
+            <li><strong>Leadership:</strong> The ability to bring experienced marine engineers into an ambitious scientific project.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>A failed test is worth more than a thousand simulations.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/slat.jpg" alt="Boyan Slat" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="business">
+        <div class="story-text-col">
+          <span class="story-meta">Entrepreneurship & travel (Airbnb) · USA</span>
+          <h2>Brian Chesky</h2>
+          <p class="story-body">In the early years, Airbnb’s founders accumulated huge debts and survived by selling boxes of cereal. During the pandemic, the company lost 80% of its business within a few weeks. Chesky showed leadership: he openly talked with the team about layoffs, optimized costs and refocused the service on domestic travel.</p>
+          <ul class="story-skills">
+            <li><strong>Crisis management:</strong> Making hard and honest management decisions when the business is on the verge of closing.</li>
+            <li><strong>Adaptability:</strong> Quickly rebuilding the company’s strategy and focusing on domestic travel in response to external shocks.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Be honest and focus on what matters most.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/chesky.jpg" alt="Brian Chesky" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Sport · Japan / USA</span>
+          <h2>Naomi Osaka</h2>
+          <p class="story-body">The tennis star struggled with long-term depression and intense pressure from the media. She dared to speak publicly about her mental health and refused to attend press conferences despite the risk of sanctions. Her decision changed how sports organizations approach the psychological wellbeing of athletes.</p>
+          <ul class="story-skills">
+            <li><strong>Emotional intelligence:</strong> Protecting one’s own psychological boundaries.</li>
+            <li><strong>Courage:</strong> The ability to stand up for one’s rights against major institutions.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Take care of yourself and don’t be afraid of the consequences.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/osaka.jpg" alt="Naomi Osaka" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Technology & innovation (Oculus VR, Anduril) · USA</span>
+          <h2>Palmer Luckey</h2>
+          <p class="story-body">He built the first modern VR headset in his garage at the age of 16. The project went through a threat of bankruptcy before it attracted investors, and later Luckey faced corporate and media scandals. Despite this, he focused on new defense technology and founded a successful startup.</p>
+          <ul class="story-skills">
+            <li><strong>Engineering resilience:</strong> The path from a garage prototype to a large-scale technology product.</li>
+            <li><strong>Strategic reinvention:</strong> The ability to build new projects after crises.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Turn your anger into building new technologies.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/luckey.jpg" alt="Palmer Luckey" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="design business">
+        <div class="story-text-col">
+          <span class="story-meta">Creativity & entrepreneurship (Fenty Beauty) · Barbados</span>
+          <h2>Rihanna</h2>
+          <p class="story-body">Entering the cosmetics market, the singer found that most brands ignored the needs of people with darker skin tones. She created the Fenty Beauty brand with a unique line of 40+ shades, completely breaking the outdated standards of the beauty industry.</p>
+          <ul class="story-skills">
+            <li><strong>Market understanding:</strong> Identifying untapped niches and meeting the real needs of customers.</li>
+            <li><strong>Marketing:</strong> Turning a social mission into a business advantage.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Change the rules of the market yourself.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/rihanna.jpg" alt="Rihanna" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="impact">
+        <div class="story-text-col">
+          <span class="story-meta">Social projects & human rights · Pakistan / UK</span>
+          <h2>Malala Yousafzai</h2>
+          <p class="story-body">At 11, she began writing a blog about girls’ right to education under Taliban rule, and at 15 she survived an assassination attempt. After rehabilitation she did not stop: she spoke at the UN, founded a charity and became the youngest Nobel Peace Prize laureate.</p>
+          <ul class="story-skills">
+            <li><strong>Public speaking:</strong> The art of delivering persuasive speeches on the international stage.</li>
+            <li><strong>Courage & resilience:</strong> The ability to defend one’s values despite threats.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Courage and determination were born in the place of fear.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/malala.jpg" alt="Malala Yousafzai" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Technology & education (Wikipedia) · USA</span>
+          <h2>Jim Wales</h2>
+          <p class="story-body">Jim’s first attempt to create an encyclopedia (Nupedia) failed because its review process by academics was too slow and closed. Wales admitted the mistake and completely changed the model to open community editing (the wiki), creating the largest free encyclopedia in history.</p>
+          <ul class="story-skills">
+            <li><strong>Community management:</strong> Creating effective self-regulation rules for millions of users.</li>
+            <li><strong>Flexible thinking:</strong> The ability to abandon an ineffective business model in time.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Trust knowledge to ordinary people.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/wales.jpg" alt="Jim Wales" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Programming & gaming industry (Minecraft) · Sweden</span>
+          <h2>Markus Persson</h2>
+          <p class="story-body">He built the game alone while working as a system administrator. At launch, the early version had many bugs and was criticized for its lack of graphics. Persson released the project into early access, listened to player feedback and fixed bugs together with the community, turning an indie project into the best-selling video game in the world.</p>
+          <ul class="story-skills">
+            <li><strong>Iterative development:</strong> Releasing early versions of a product and continuously improving them.</li>
+            <li><strong>Audience engagement:</strong> The ability to listen to users and implement their ideas.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Build the game together with the people who play it.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/persson.jpg" alt="Markus Persson" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech">
+        <div class="story-text-col">
+          <span class="story-meta">Science & invention · USA</span>
+          <h2>Thomas Edison</h2>
+          <p class="story-body">Creating a commercially viable incandescent light bulb took thousands of failed laboratory attempts. Materials broke down, and investors mocked the failures. Edison viewed each unsuccessful experiment not as a defeat but as the elimination of a method that didn’t work.</p>
+          <ul class="story-skills">
+            <li><strong>Systematic experimentation:</strong> Analyzing mistakes as the path to the right solution.</li>
+            <li><strong>Persistence:</strong> Keeping focus on a long-term goal.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>I have found 10,000 ways that won’t work.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/edison.jpg" alt="Thomas Edison" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="tech business">
+        <div class="story-text-col">
+          <span class="story-meta">Technology (Meta) · USA</span>
+          <h2>Mark Zuckerberg</h2>
+          <p class="story-body">After creating a social network during his student years, Zuckerberg went through copyright lawsuits, conflicts with early partners and serious trust crises over data security. The company repeatedly changed its direction (the shift to mobile platforms, artificial intelligence), adapting to the demands of the time.</p>
+          <ul class="story-skills">
+            <li><strong>Strategic vision:</strong> Anticipating industry trends years ahead.</li>
+            <li><strong>Adaptability:</strong> Transforming the company during large-scale crises.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>The biggest risk is not taking any risk at all.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/zuckerberg.jpg" alt="Mark Zuckerberg" loading="lazy">
+          </div>
+        </div>
+      </article>
+
+      <article class="story-row" data-categories="business impact">
+        <div class="story-text-col">
+          <span class="story-meta">Leadership & polar expeditions · UK / Ireland</span>
+          <h2>Ernest Shackleton</h2>
+          <p class="story-body">During an Antarctic expedition, his ship was crushed by ice and sank. The crew found itself on a drifting ice floe in the middle of the ocean. Thanks to clear discipline, care for the crew’s psychological state and decisive action, Shackleton organized a rescue and brought every team member home alive.</p>
+          <ul class="story-skills">
+            <li><strong>Crisis leadership:</strong> Maintaining control and calm in extreme conditions.</li>
+            <li><strong>Leader’s emotional intelligence:</strong> Sustaining the team’s morale under prolonged stress.</li>
+          </ul>
+          <div class="quote-card story-quote-card">
+            <span class="quote-mark open">“</span>
+            <p>Optimism is true moral courage.</p>
+            <span class="quote-mark close">”</span>
+          </div>
+        </div>
+        <div class="story-photo-col">
+          <div class="story-photo-frame">
+            <img src="../../assets/img/people/shackleton.jpg" alt="Ernest Shackleton" loading="lazy">
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col footer-lead">
+          <h3>Get insights first</h3>
+          <p>Subscribe to the newsletter and get a free guide to building useful skills.</p>
+          <form class="lead-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+            <input type="email" placeholder="Your email..." required>
+            <button type="submit">Get it</button>
+          </form>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="./stories.html">Stories</a></li>
+            <li><a href="./mistakes.html">Failures</a></li>
+            <li><a href="./skills.html">Skills</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Social</h4>
+          <ul>
+            <li><a href="#" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PathToSuccess. All rights reserved.</span>
+        <small class="footer-quote">“Your journey has only just begun”</small>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scrollToTopBtn" class="scroll-top-btn" aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+</body>
+</html>
