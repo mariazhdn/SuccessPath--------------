@@ -1,19 +1,4 @@
-// Перемикач мов
 document.addEventListener('DOMContentLoaded', () => {
-  const langButtons = document.querySelectorAll('.lang-btn');
-
-  langButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      langButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-
-      const selectedLang = button.getAttribute('data-lang');
-      document.documentElement.setAttribute('lang', selectedLang);
-      
-      console.log(`Обрано мову: ${selectedLang.toUpperCase()}`);
-    });
-  });
-
   // Кнопка наверх
   const scrollTopBtn = document.getElementById('scrollToTopBtn');
 
@@ -163,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!wrapper || !container) return;
 
-    const phrases = [
+    const phrasesUk = [
         "успіх", "ти зможеш", "все не так легко", "крок за кроком",
         "йди до мети", "помилки - це досвід", "вір у себе", 
         "розвивайся щодня", "твори своє майбутнє", "натхнення",
@@ -192,6 +177,15 @@ document.addEventListener('DOMContentLoaded', () => {
         { top: '48%', right: '18%' },
         { top: '65%', right: '22%' }
     ];
+
+    const phrasesEn = [
+        "success", "you can do it", "it’s not that easy", "step by step",
+        "go toward your goal", "mistakes are experience", "believe in yourself",
+        "grow every day", "create your future", "inspiration",
+        "persistence", "act!", "courage", "analyze",
+        "focus", "mindfulness", "confidence", "win"
+    ];
+    const phrases = document.documentElement.lang === 'en' ? phrasesEn : phrasesUk;
 
     phrases.forEach((text, index) => {
         const span = document.createElement('span');
