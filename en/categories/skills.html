@@ -14,7 +14,14 @@
 <body>
   <header class="site-header">
     <a class="brand" href="../index.html">SuccessPath</a>
-    <nav aria-label="Main navigation">
+
+    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+
+    <nav class="site-nav" id="mobileNavDrawer" aria-label="Main navigation">
       <a href="./stories.html">Stories</a>
       <a href="./mistakes.html">Failures &amp; Lessons</a>
       <a href="./skills.html" class="active-nav">Skills</a>
@@ -26,6 +33,7 @@
       </div>
     </nav>
   </header>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <main>
   <div class="stories-cat-header" role="navigation" aria-label="Filter skills by area">
@@ -299,7 +307,7 @@
           <h2>Thomas Edison</h2>
           <ul class="story-skills">
             <li><strong>Systematic experimentation:</strong> Methodically recording and analyzing thousands of lab attempts to rule out solutions that don’t work.</li>
-            <li><strong>Persistence:</strong> Keeping focus on commercializing the invention despite investor skepticism and material breakdowns.</li>
+            <li><strong>Persistence:</strong> Keeping focus on a long-term goal.</li>
           </ul>
           <div class="quote-card story-quote-card">
             <span class="quote-mark open">“</span>

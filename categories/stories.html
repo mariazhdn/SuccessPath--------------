@@ -14,7 +14,14 @@
 <body>
   <header class="site-header">
     <a class="brand" href="../index.html">ШляхУспіху</a>
-    <nav aria-label="Головна навігація">
+
+    <button type="button" class="burger-btn" id="burgerBtn" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobileNavDrawer">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+
+    <nav class="site-nav" id="mobileNavDrawer" aria-label="Головна навігація">
       <a href="./stories.html" class="active-nav">Історії</a>
       <a href="./mistakes.html">Невдачі & Уроки</a>
       <a href="./skills.html">Навички</a>
@@ -26,6 +33,7 @@
       </div>
     </nav>
   </header>
+  <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
   <main>
 <div class="stories-cat-header" role="navigation" aria-label="Вибір категорії історій">

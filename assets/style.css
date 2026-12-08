@@ -4,14 +4,17 @@
 
 :root {
   --navy: #111b2F;
+  --ink: #111b2F;
   --gold: #E0C58F;
   --dark-gold: #B89458;
   --cream: #f6ecd8;
   --placeholder: #d8d8d8;
+  --header-height: 7svh;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 64px);
 }
 
 body {
@@ -20,10 +23,16 @@ body {
   background: var(--cream);
   font-family: "Jost", Arial, sans-serif;
   font-size: 15px;
+  overflow-x: hidden;
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 .site-header {
-  height: 7svh;
+  height: var(--header-height);
+  min-height: 56px;
   padding: 0 clamp(18px, 5vw, 72px);
   display: flex;
   align-items: center;
@@ -31,8 +40,9 @@ body {
   gap: 24px;
   background: var(--navy);
   color: var(--cream);
-  position: relative;
-  z-index: 2;
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }
 
 .brand {
@@ -43,26 +53,28 @@ body {
   font-weight: 700;
   white-space: nowrap;
   position: relative;
+  z-index: 32;
 }
 
-.site-header nav {
+.site-nav {
   display: flex;
   align-items: center;
   gap: clamp(14px, 3vw, 38px);
 }
 
-.site-header nav a {
+.site-nav a {
   color: var(--cream);
   text-decoration: none;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 28px;
   font-weight: 500;
   position: relative;
+  white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
 .brand::after,
-.site-header nav a::after,
+.site-nav a::after,
 .lang-btn::after {
   content: "";
   position: absolute;
@@ -79,20 +91,71 @@ body {
   opacity: 1;
   text-decoration: none;
 }
+
 .brand:hover::after,
-.site-header nav a:hover::after,
+.site-nav a:hover::after,
 .lang-btn:hover::after {
   width: 100%;
 }
 
-.site-header nav a:hover {
+.site-nav a:hover {
   text-decoration: none;
 }
 
+.site-nav a.active-nav::after {
+  width: 100%;
+}
+
+/* Бургер-кнопка (скрыта на десктопе) */
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(246, 236, 216, 0.28);
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 32;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.burger-btn:hover {
+  background: rgba(246, 236, 216, 0.08);
+  border-color: var(--gold);
+}
+
+.burger-line {
+  width: 20px;
+  height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.burger-btn.is-open .burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger-btn.is-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-btn.is-open .burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-backdrop {
+  display: none;
+}
 
 .hero {
   background: var(--gold);
-  min-height: 100svh;
+  min-height: calc(100svh - var(--header-height));
   height: auto;
   display: flex;
   flex-direction: column;
@@ -103,7 +166,7 @@ body {
   width: 100%;
   position: relative;
   overflow: hidden;
-  min-height: calc(100svh - 7svh); 
+  min-height: calc(100svh - var(--header-height));
   background: var(--gold);
 }
 
@@ -114,7 +177,7 @@ body {
   height: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-end; 
+  align-items: flex-end;
   cursor: pointer;
 }
 
@@ -151,7 +214,7 @@ body {
 
 .floating-phrase {
   position: absolute;
-  font-size: 2rem;
+  font-size: clamp(0.85rem, 1.8vw, 2rem);
   font-weight: 750;
   color: var(--cream);
   background: var(--navy);
@@ -206,9 +269,8 @@ body {
 }
 
 .intro {
-  min-height: 230px;
-  height: 900px;
-  padding: 42px 24px 38px;
+  min-height: 460px;
+  padding: clamp(48px, 8vw, 96px) 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -232,14 +294,14 @@ body {
 
 .button {
   display: inline-block;
-  margin-top: 20px;
+  margin-top: 16px;
   padding: 15px 25px;
   border-radius: 10px;
   color: var(--cream);
   background: var(--navy);
   text-decoration: none;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 28px;
+  font-size: clamp(18px, 2.2vw, 28px);
   font-weight: 700;
   transition: transform .3s ease, background .3s ease;
 }
@@ -251,7 +313,7 @@ body {
 
 .manifesto {
   min-height: 190px;
-  padding: 60px 24px;
+  padding: clamp(36px, 6vw, 60px) clamp(16px, 4vw, 24px);
   display: grid;
   place-items: center;
   text-align: center;
@@ -272,7 +334,7 @@ body {
 .quote-card p {
   margin: 0 auto;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(20px, 2.2vw, 26px);
+  font-size: clamp(19px, 2.2vw, 26px);
   line-height: 1.6;
   font-weight: 500;
 }
@@ -416,13 +478,14 @@ body.dimmed .page-overlay {
   align-items: center;
   padding: 16px;
   gap: 8px;
-  background: rgba(17, 27, 47, 0.85); /* Адаптировано под --navy */
+  background: rgba(17, 27, 47, 0.85);
   opacity: 0;
   transition: opacity 0.3s ease;
   text-align: center;
 }
 
-.interactive-card:hover .card-inner-content {
+.interactive-card:hover .card-inner-content,
+.interactive-card:focus-visible .card-inner-content {
   opacity: 1;
 }
 
@@ -432,7 +495,7 @@ body.dimmed .page-overlay {
   padding: 6px 12px;
   border-radius: 6px;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 15px;
+  font-size: clamp(13px, 1.4vw, 15px);
   font-weight: 700;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   transform: translateY(10px);
@@ -440,14 +503,18 @@ body.dimmed .page-overlay {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.interactive-card:hover .badge-text {
+.interactive-card:hover .badge-text,
+.interactive-card:focus-visible .badge-text {
   transform: translateY(0);
   opacity: 1;
 }
 
-.interactive-card:hover .badge-text:nth-child(1) { transition-delay: 0.05s; }
-.interactive-card:hover .badge-text:nth-child(2) { transition-delay: 0.12s; }
-.interactive-card:hover .badge-text:nth-child(3) { transition-delay: 0.20s; }
+.interactive-card:hover .badge-text:nth-child(1),
+.interactive-card:focus-visible .badge-text:nth-child(1) { transition-delay: 0.05s; }
+.interactive-card:hover .badge-text:nth-child(2),
+.interactive-card:focus-visible .badge-text:nth-child(2) { transition-delay: 0.12s; }
+.interactive-card:hover .badge-text:nth-child(3),
+.interactive-card:focus-visible .badge-text:nth-child(3) { transition-delay: 0.20s; }
 
 .image-card {
   display: block;
@@ -510,7 +577,7 @@ body.dimmed .page-overlay {
 .skills h2 {
   margin: 0 0 12px;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(26px, 2.5vw, 34px);
+  font-size: clamp(24px, 2.5vw, 34px);
   font-weight: 700;
 }
 
@@ -537,7 +604,7 @@ body.dimmed .page-overlay {
 
 .closing-copy {
   max-width: 850px;
-  margin: 34px auto 22px;
+  margin: 0 auto;
   line-height: 1.8;
   font-size: clamp(15px, 1.6vw, 18px);
 }
@@ -563,7 +630,7 @@ body.dimmed .page-overlay {
   padding-bottom: 30px;
 }
 
-.footer-col h3, 
+.footer-col h3,
 .footer-col h4 {
   font-family: "Cormorant Garamond", Georgia, serif;
   margin: 0 0 12px;
@@ -615,13 +682,14 @@ body.dimmed .page-overlay {
 
 .lead-form input {
   flex: 1;
+  min-width: 0;
   padding: 10px 14px;
   border-radius: 6px;
-  border: 2px solid rgba(224, 202, 162, 0.158);
-  background: rgba(224, 199, 179, 0.007);
+  border: 1px solid rgba(224, 202, 162, 0.35);
+  background: rgba(246, 236, 216, 0.06);
   color: var(--cream);
   font-family: inherit;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .lead-form input::placeholder {
@@ -631,19 +699,20 @@ body.dimmed .page-overlay {
 .lead-form button {
   padding: 10px 16px;
   border-radius: 6px;
-  border: none;
-  background: var(--navy);
+  border: 1px solid rgba(224, 197, 143, 0.35);
+  background: rgba(246, 236, 216, 0.12);
   color: var(--cream);
   font-family: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
-  font-size: 18px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 16px;
 }
 
 .lead-form button:hover {
   background: var(--gold);
-  color: var(--cream);
+  color: var(--navy);
 }
 
 .footer-bottom {
@@ -666,19 +735,19 @@ body.dimmed .page-overlay {
   'FILL' 0,
   'wght' 600,
   'GRAD' 0,
-  'opsz' 40
+  'opsz' 40;
 }
+
 .scroll-top-btn {
   position: fixed;
-  bottom: 25px;
-  right: 25px;
-  width: 60px;
-  height: 60px;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
   background: var(--navy);
   color: var(--cream);
-  border: 1px solid rgba(246, 236, 216, 0.2);
+  border: 1px solid rgba(246, 236, 216, 0.25);
   border-radius: 50%;
-  font-size: 50px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -686,8 +755,8 @@ body.dimmed .page-overlay {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
-  z-index: 99;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease, background 0.2s ease;
+  z-index: 25;
 }
 
 .scroll-top-btn.visible {
@@ -697,20 +766,7 @@ body.dimmed .page-overlay {
 
 .scroll-top-btn:hover {
   transform: translateY(-3px);
-  background: var(--gold);
-}
-
-@media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  
-  .footer-bottom {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
-  }
+  background: var(--dark-gold);
 }
 
 @media (min-width: 900px) {
@@ -719,7 +775,7 @@ body.dimmed .page-overlay {
   }
 
   .intro {
-    min-height: 210px;
+    min-height: 480px;
   }
 
   .stories,
@@ -741,312 +797,182 @@ body.dimmed .page-overlay {
     min-height: 620px;
     padding-top: 56px;
   }
-
 }
 
-.site-header nav a.active-nav::after {
-  width: 100%;
-}
-
-.page-hero {
-  background: var(--gold);
-  color: var(--cream);
-  padding: clamp(56px, 8vw, 96px) clamp(20px, 6vw, 80px);
-  text-align: center;
-}
-
-.page-hero-inner {
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.page-kicker {
-  display: inline-block;
-  font-size: 13px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 6px 14px;
-  border: 1px solid rgba(246, 236, 216, 0.4);
-  border-radius: 999px;
-  margin-bottom: 18px;
-}
-
-.page-hero h1 {
-  margin: 0 0 20px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(32px, 4.2vw, 52px);
-  line-height: 1.15;
-  font-weight: 700;
-}
-
-.page-hero h1 span {
-  color: var(--navy);
-}
-
-.page-hero p {
-  margin: 0 auto;
-  max-width: 720px;
-  font-size: clamp(16px, 1.7vw, 19px);
-  line-height: 1.75;
-  opacity: 0.95;
-}
-
-.skills-catalog {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 48px);
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 44px;
-}
-
-.filter-btn {
-  background: transparent;
-  color: var(--navy);
-  border: 1px solid rgba(67, 27, 12, 0.28);
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-family: "Jost", Arial, sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--navy);
-  background: rgba(67, 27, 12, 0.06);
-}
-
-.filter-btn.active {
-  background: var(--navy);
-  color: var(--cream);
-  border-color: var(--navy);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 28px;
-}
-
-.skill-card {
-  background: #fbf6eb;
-  border: 1px solid rgba(67, 27, 12, 0.14);
-  border-radius: 14px;
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(61, 24, 9, 0.09);
-}
-
-.skill-card-header {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid rgba(67, 27, 12, 0.12);
-}
-
-.skill-domain {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--gold);
-}
-
-.skill-person {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.skill-items {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.skill-item h3 {
-  margin: 0 0 6px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 21px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.skill-item p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-.skill-quote {
-  margin: 0;
-  padding: 14px 16px;
-  background: rgba(137, 139, 90, 0.14);
-  border-left: 3px solid var(--gold);
-  border-radius: 0 8px 8px 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 18px;
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--navy);
-}
-
-@media (max-width: 520px) {
-  .site-header {
-    height: 58px;
-    padding: 0 14px;
-    gap: 10px;
+/* Планшеты и телефоны: бургер-меню и адаптив */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 58px;
   }
 
   .brand {
-    font-size: 18px;
+    font-size: 22px;
   }
 
-  .site-header nav {
-    gap: 12px;
+  .burger-btn {
+    display: flex;
   }
 
-  .site-header nav a {
-    font-size: 14px;
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 16, 28, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 28;
   }
 
-  .portrait {
-    height: 222px;
-    min-height: 95svh;
+  body.menu-open .nav-backdrop {
+    opacity: 1;
+    visibility: visible;
   }
 
+  .site-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(224, 197, 143, 0.22);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 20px 22px;
+    transform: translateY(-110%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, visibility 0.25s ease;
+    z-index: 29;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .site-nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .site-nav a {
+    font-size: 22px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(246, 236, 216, 0.1);
+  }
+
+  .site-nav a::after {
+    bottom: 8px;
+  }
+
+  .lang-switcher {
+    justify-content: flex-start;
+    padding-top: 14px;
+    font-size: 20px;
+    gap: 10px;
+  }
+
+  .floating-portrait-container {
+    display: none;
+  }
+
+  .floating-phrase {
+    padding: 5px 10px;
+    border-radius: 12px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
   .intro {
-    min-height: 115px;
-    padding: 16px 22px;
+    min-height: 300px;
+    padding: 36px 18px;
   }
 
   .intro h1 {
-    margin-bottom: 16px;
-    font-size: 15px;
-    line-height: 1.5;
+    margin-bottom: 20px;
+    font-size: 19px;
+    line-height: 1.45;
   }
 
   .button {
-    padding: 9px 12px;
-    font-size: 15px;
-  }
-
-  .manifesto {
-    min-height: 109px;
-    padding: 12px 22px;
+    padding: 12px 18px;
+    font-size: 17px;
   }
 
   .quote-card {
-    padding: 35px 25px;
-  }
-  
-  .quote-mark {
-    font-size: 50px;
-  }
-  
-  .quote-mark.open {
-    top: 10px;
-    left: 15px;
-  }
-  
-  .quote-mark.close {
-    bottom: -15px;
-    right: 15px;
+    padding: 34px 22px;
+    border-radius: 12px;
   }
 
-  .stories {
-    padding: 32px 27px 27px;
+  .quote-mark {
+    font-size: 46px;
+  }
+
+  .quote-mark.open {
+    top: 8px;
+    left: 14px;
+  }
+
+  .quote-mark.close {
+    bottom: -12px;
+    right: 14px;
+  }
+
+  .stories,
+  .mistakes,
+  .skills {
+    padding: 32px 18px;
   }
 
   .card-grid {
-    gap: 27px 26px;
+    gap: 16px;
   }
 
   .image-card {
-    border-radius: 5px;
+    border-radius: 8px;
+  }
+
+  .badge-text {
+    font-size: 12px;
+    padding: 4px 8px;
   }
 
   .section-link {
-    margin-top: 16px;
-    font-size: 15px;
-  }
-
-  .mistakes {
-    padding: 16px 27px 31px;
-  }
-
-  .section-copy {
-    margin-bottom: 17px;
-  }
-
-  .section-copy h2,
-  .skills h2 {
-    margin-bottom: 5px;
-    font-size: 20px;
-  }
-
-  .section-copy p {
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  .skills {
-    min-height: 432px;
-    padding: 15px 22px 20px;
-  }
-
-  .closing-copy {
-    margin: 18px auto 14px;
-    font-size: 12px;
-    line-height: 1.65;
-  }
-
-  .site-footer {
-    padding: 24px 20px 20px;
-    font-size: 11px;
-  }
-  
-  .scroll-top-btn {
-    bottom: 15px;
-    right: 15px;
-    width: 38px;
-    height: 38px;
+    margin-top: 20px;
     font-size: 16px;
   }
 
-  /*Skills*/
-  
-  .skills-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .site-footer {
+    padding: 28px 18px 22px;
+    font-size: 14px;
   }
 
-  .skill-card {
-    padding: 20px;
+  .lead-form {
+    flex-direction: column;
+    max-width: none;
   }
 
-  .filter-btn {
-    font-size: 13px;
-    padding: 8px 14px;
+  .lead-form input,
+  .lead-form button {
+    font-size: 15px;
+    width: 100%;
+  }
+
+  .scroll-top-btn {
+    bottom: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
   }
 }
 
@@ -1055,18 +981,14 @@ body.dimmed .page-overlay {
   *, *::before, *::after { transition: none !important; }
 }
 
-
-
-
-
-/* ===== Stories page: category sub-header & alternating layout ===== */
+/* ===== Stories / Mistakes / Skills: sticky category bar & alternating layout ===== */
 .stories-cat-header {
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   z-index: 20;
   background: var(--gold);
   border-bottom: 1px solid rgba(17, 27, 47, 0.14);
-  padding: 12px clamp(18px, 5vw, 72px);
+  padding: 12px clamp(14px, 5vw, 72px);
 }
 
 .stories-cat-inner {
@@ -1079,16 +1001,10 @@ body.dimmed .page-overlay {
   flex-wrap: wrap;
 }
 
-.stories-cat-label {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
 .stories-cat-pills {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 
@@ -1119,10 +1035,10 @@ body.dimmed .page-overlay {
 .stories-feed {
   max-width: 1140px;
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 64px) clamp(18px, 5vw, 72px) clamp(48px, 7vw, 88px);
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 5vw, 72px) clamp(44px, 7vw, 88px);
   display: flex;
   flex-direction: column;
-  gap: clamp(44px, 6vw, 76px);
+  gap: clamp(36px, 6vw, 76px);
 }
 
 .story-row {
@@ -1130,7 +1046,7 @@ body.dimmed .page-overlay {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: clamp(24px, 4vw, 52px);
   align-items: center;
-  padding-bottom: clamp(36px, 5vw, 60px);
+  padding-bottom: clamp(32px, 5vw, 60px);
   border-bottom: 1px solid rgba(17, 27, 47, 0.12);
 }
 
@@ -1139,7 +1055,6 @@ body.dimmed .page-overlay {
   padding-bottom: 0;
 }
 
-/* По умолчанию: зліва текст, справа фото; на кожній другій видимій картці міняємо місцями */
 .story-text-col {
   order: 1;
 }
@@ -1167,7 +1082,7 @@ body.dimmed .page-overlay {
 .story-text-col h2 {
   margin: 0 0 14px;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(26px, 3vw, 38px);
   line-height: 1.2;
   color: var(--navy);
 }
@@ -1191,10 +1106,6 @@ body.dimmed .page-overlay {
   color: var(--navy);
 }
 
-.story-skills li strong {
-  color: var(--navy);
-}
-
 .story-quote-card {
   padding: 24px 36px;
   max-width: 100%;
@@ -1202,7 +1113,7 @@ body.dimmed .page-overlay {
 }
 
 .story-quote-card p {
-  font-size: clamp(18px, 1.8vw, 22px);
+  font-size: clamp(17px, 1.8vw, 22px);
   line-height: 1.5;
 }
 
@@ -1240,6 +1151,7 @@ body.dimmed .page-overlay {
   .story-row,
   .story-row.is-reversed {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .story-row .story-photo-col,
@@ -1253,8 +1165,38 @@ body.dimmed .page-overlay {
   }
 
   .story-photo-frame {
-    max-width: 420px;
+    max-width: 380px;
     margin: 0 auto;
     aspect-ratio: 1 / 1;
+  }
+
+  .story-quote-card {
+    padding: 22px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .stories-cat-header {
+    padding: 10px 12px;
+  }
+
+  .stories-cat-pills {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    padding-bottom: 2px;
+  }
+
+  .stories-cat-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-pill {
+    flex: 0 0 auto;
+    font-size: 13px;
+    padding: 6px 12px;
   }
 }
