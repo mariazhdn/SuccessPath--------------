@@ -184,57 +184,139 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (wrapper && container) {
     const phrasesUk = [
+      // Верхній купол над головою
+      'твій шлях', 'віра в результат', 'велика мета', 'дисципліна', 'новий рівень',
+      // Ліва сторона
       'успіх', 'ти зможеш', 'все не так легко', 'крок за кроком',
       'йди до мети', 'помилки - це досвід', 'вір у себе',
-      'розвивайся щодня', 'твори своє майбутнє', 'натхнення',
-      'наполегливість', 'дій!', 'сміливість', 'аналізуй',
+      'розвивайся щодня', 'твори своє майбутнє',
+      // Права сторона
+      'натхнення', 'наполегливість', 'дій!', 'сміливість', 'аналізуй',
       'фокус', 'усвідомленість', 'впевненість', 'перемагай'
     ];
 
-    const positions = [
-      { top: '15%', left: '8%' },
-      { top: '28%', left: '2%' },
-      { top: '42%', left: '6%' },
-      { top: '56%', left: '12%' },
-      { top: '70%', left: '8%' },
-      { top: '82%', left: '10%' },
-      { top: '22%', left: '22%' },
-      { top: '48%', left: '18%' },
-      { top: '65%', left: '22%' },
-
-      { top: '15%', right: '8%' },
-      { top: '28%', right: '2%' },
-      { top: '42%', right: '6%' },
-      { top: '56%', right: '12%' },
-      { top: '70%', right: '8%' },
-      { top: '82%', right: '15%' },
-      { top: '22%', right: '22%' },
-      { top: '48%', right: '18%' },
-      { top: '65%', right: '22%' }
-    ];
-
     const phrasesEn = [
+      // Top arc above the head
+      'your path', 'trust the process', 'big vision', 'discipline', 'next level',
+      // Left side
       'success', 'you can do it', 'it’s not that easy', 'step by step',
       'go toward your goal', 'mistakes are experience', 'believe in yourself',
-      'grow every day', 'create your future', 'inspiration',
-      'persistence', 'act!', 'courage', 'analyze',
+      'grow every day', 'create your future',
+      // Right side
+      'inspiration', 'persistence', 'act!', 'courage', 'analyze',
       'focus', 'mindfulness', 'confidence', 'win'
     ];
-    const phrases = document.documentElement.lang === 'en' ? phrasesEn : phrasesUk;
 
-    phrases.forEach((text, index) => {
+    const desktopPositions = [
+      // Верхній купол (заповнює пустий верх)
+      { top: '6%', left: '24%' },
+      { top: '5%', left: '44%' },
+      { top: '6%', right: '24%' },
+      { top: '13%', left: '34%' },
+      { top: '13%', right: '34%' },
+
+      // Ліва сторона
+      { top: '14%', left: '6%' },
+      { top: '24%', left: '16%' },
+      { top: '31%', left: '3%' },
+      { top: '41%', left: '13%' },
+      { top: '49%', left: '4%' },
+      { top: '59%', left: '14%' },
+      { top: '68%', left: '5%' },
+      { top: '77%', left: '15%' },
+      { top: '86%', left: '7%' },
+
+      // Права сторона
+      { top: '14%', right: '6%' },
+      { top: '24%', right: '16%' },
+      { top: '31%', right: '3%' },
+      { top: '41%', right: '13%' },
+      { top: '49%', right: '4%' },
+      { top: '59%', right: '14%' },
+      { top: '68%', right: '5%' },
+      { top: '77%', right: '15%' },
+      { top: '86%', right: '7%' }
+    ];
+
+    const mobilePositions = [
+      // Верхній купол на мобільному / планшеті
+      { top: '5%', left: '14%' },
+      { top: '4%', left: '40%' },
+      { top: '5%', right: '14%' },
+      { top: '12%', left: '27%' },
+      { top: '12%', right: '27%' },
+
+      // Ліва сторона
+      { top: '19%', left: '4%' },
+      { top: '27%', left: '15%' },
+      { top: '35%', left: '3%' },
+      { top: '44%', left: '12%' },
+      { top: '53%', left: '4%' },
+      { top: '62%', left: '11%' },
+      { top: '71%', left: '4%' },
+      { top: '80%', left: '10%' },
+      { top: '88%', left: '5%' },
+
+      // Права сторона
+      { top: '19%', right: '4%' },
+      { top: '27%', right: '15%' },
+      { top: '35%', right: '3%' },
+      { top: '44%', right: '12%' },
+      { top: '53%', right: '4%' },
+      { top: '62%', right: '11%' },
+      { top: '71%', right: '4%' },
+      { top: '80%', right: '10%' },
+      { top: '88%', right: '5%' }
+    ];
+
+    const phrases = document.documentElement.lang === 'en' ? phrasesEn : phrasesUk;
+    const phraseElements = [];
+
+    function applyPhrasePositions() {
+      const activePositions = window.innerWidth <= 768 ? mobilePositions : desktopPositions;
+      phraseElements.forEach((span, index) => {
+        const pos = activePositions[index];
+        if (!pos) return;
+        span.style.top = pos.top || '';
+        span.style.left = pos.left || '';
+        span.style.right = pos.right || '';
+      });
+    }
+
+    phrases.forEach((text) => {
       const span = document.createElement('span');
       span.className = 'floating-phrase';
       span.textContent = text;
-
-      const pos = positions[index];
-      if (pos.top) span.style.top = pos.top;
-      if (pos.left) span.style.left = pos.left;
-      if (pos.right) span.style.right = pos.right;
-
-      span.style.transitionDelay = `${index * 0.03}s`;
-
+      phraseElements.push(span);
       container.appendChild(span);
+    });
+
+    applyPhrasePositions();
+    window.addEventListener('resize', applyPhrasePositions);
+
+    wrapper.addEventListener('pointerenter', () => {
+      phraseElements.forEach((span, index) => {
+        span.style.transitionDelay = `${index * 0.02}s`;
+      });
+    });
+
+    wrapper.addEventListener('pointerleave', () => {
+      phraseElements.forEach((span) => {
+        span.style.transitionDelay = '0s';
+      });
+      if (isTouchOrMobile()) {
+        wrapper.classList.remove('is-active');
+      }
+    });
+
+    wrapper.addEventListener('click', () => {
+      if (isTouchOrMobile()) {
+        const willActivate = !wrapper.classList.contains('is-active');
+        phraseElements.forEach((span, index) => {
+          span.style.transitionDelay = willActivate ? `${index * 0.02}s` : '0s';
+        });
+        wrapper.classList.toggle('is-active', willActivate);
+      }
     });
   }
 
